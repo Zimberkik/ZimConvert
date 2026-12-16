@@ -1135,6 +1135,16 @@ public class ZimConvert extends JFrame {
                 + "%LOCALAPPDATA%\\ZimConvert\\logs со всеми логами."
                 + "</p>"
 
+                + "<p><b><font color='#C9A3E8'>Лицензия</font></b><br>"
+                + "ZimConvert © 2026 ZimSoft · MIT License · @Zimberkik.<br>"
+                + "Программа открытая: код можно читать, менять и распространять, главное — сохранить "
+                + "копирайт и текст лицензии MIT. Поставляется «как есть», без гарантий."
+                + "</p>"
+
+                + "<p><b><font color='#C9A3E8'>Исходники</font></b><br>"
+                + "github.com/Zimberkik/ZimConvert — там же релизы, установщики и архив с исходниками."
+                + "</p>"
+
                 + "</body></html>";
     }
 

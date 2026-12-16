@@ -38,7 +38,11 @@ Installs to `C:\Program Files\ZimConvert` with Desktop and Start Menu shortcuts 
 
 Requires JDK 17+ (with `jpackage`), WiX Toolset v3.11 in `PATH`, and ffmpeg binaries.
 
-1. Put ffmpeg into `stage\ffmpeg\bin\` (`ffmpeg.exe`, `ffprobe.exe` and the DLLs).
+The ffmpeg binaries are **not stored in this repository** (they are ~128 MB). The released exe already
+contains them — you only need your own copy when you build from source. End users need nothing:
+no Java, no ffmpeg, just the installer.
+
+1. Put ffmpeg into `stage\ffmpeg\bin\` (`ffmpeg.exe`, `ffprobe.exe` and the DLLs) — build only.
 2. Run:
 
 ```powershell
@@ -53,7 +57,7 @@ The script compiles `ZimConvert.java`, packs `ZimConvert.jar` and builds `dist\Z
 ZimConvert.java   single-file Swing app (UI + ffmpeg logic)
 icon.png / ico    app icon
 build.ps1         compile → jar → jpackage
-stage\ffmpeg\bin  ffmpeg + ffprobe (not in repo, add your own)
+stage\ffmpeg\bin  ffmpeg + ffprobe (not in repo, build only — the exe bundles them)
 ```
 
 ---
@@ -87,7 +91,11 @@ ZimConvert — компактный тёмный конвертер медиа �
 
 Нужны JDK 17+ (с `jpackage`), WiX Toolset v3.11 в `PATH` и бинарники ffmpeg.
 
-1. Положи ffmpeg в `stage\ffmpeg\bin\` (`ffmpeg.exe`, `ffprobe.exe` и DLL).
+Бинарники ffmpeg **в репозитории не лежат** (это ~128 МБ). В готовом exe они уже вшиты —
+своя копия нужна только при сборке из исходников. Пользователю не нужно ничего:
+ни Java, ни ffmpeg, только установщик.
+
+1. Положи ffmpeg в `stage\ffmpeg\bin\` (`ffmpeg.exe`, `ffprobe.exe` и DLL) — только для сборки.
 2. Запусти:
 
 ```powershell
@@ -102,5 +110,5 @@ powershell -ExecutionPolicy Bypass -File build.ps1 -Version 2.0.0
 ZimConvert.java   всё приложение в одном файле (UI + логика ffmpeg)
 icon.png / ico    иконка
 build.ps1         компиляция → jar → jpackage
-stage\ffmpeg\bin  ffmpeg + ffprobe (в репозиторий не входят, положи свои)
+stage\ffmpeg\bin  ffmpeg + ffprobe (в репо не входят, нужны только для сборки — в exe они вшиты)
 ```
