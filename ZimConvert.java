@@ -77,7 +77,7 @@ public class ZimConvert extends JFrame {
         root.setTransferHandler(new TransferHandler() {
             @Override
             public boolean canImport(TransferSupport support) {
-                return support.isDataFlavorSupported(DataFlavor.javaFileListFlavor);
+                return !guideOpen && support.isDataFlavorSupported(DataFlavor.javaFileListFlavor);
             }
 
             @Override
@@ -99,6 +99,14 @@ public class ZimConvert extends JFrame {
             }
         });
         getRootPane().setBorder(BorderFactory.createLineBorder(LINE, 2));
+
+        clickBlockPane = new JPanel();
+        clickBlockPane.setOpaque(false);
+        clickBlockPane.addMouseListener(new MouseAdapter() {});
+        clickBlockPane.addMouseMotionListener(new MouseAdapter() {});
+        clickBlockPane.addMouseWheelListener(e -> e.consume());
+        setGlassPane(clickBlockPane);
+        clickBlockPane.setVisible(false);
 
         selectTab(0);
     }
@@ -1027,6 +1035,13 @@ public class ZimConvert extends JFrame {
     }
 
     private JDialog guideDialog;
+    private JPanel clickBlockPane;
+    private boolean guideOpen = false;
+
+    private void setGuideBlocking(boolean block) {
+        guideOpen = block;
+        clickBlockPane.setVisible(block);
+    }
 
     private void showGuide() {
         if (guideDialog != null && guideDialog.isVisible()) {
@@ -1036,6 +1051,12 @@ public class ZimConvert extends JFrame {
 
         guideDialog = new JDialog(this, "Guide", false);
         guideDialog.setResizable(false);
+        guideDialog.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosed(WindowEvent e) {
+                setGuideBlocking(false);
+            }
+        });
 
         JPanel p = new JPanel(new BorderLayout());
         p.setBackground(BG);
@@ -1075,6 +1096,7 @@ public class ZimConvert extends JFrame {
         guideDialog.setContentPane(p);
         guideDialog.pack();
         guideDialog.setLocationRelativeTo(this);
+        setGuideBlocking(true);
         guideDialog.setVisible(true);
     }
 

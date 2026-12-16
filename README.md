@@ -27,11 +27,11 @@ one exe — no separate Java or ffmpeg installation needed, everything is bundle
 - **Cancel** button: active only while rendering — kills ffmpeg and deletes the unfinished output file
 - Output is written next to the source as `name_conv.ext`, existing files are never overwritten
 - On error: ffmpeg log in a dialog, logs saved to `%LOCALAPPDATA%\ZimConvert\logs`
-- Built-in **i** guide button, custom flat dark UI, no dependencies beyond the bundled runtime
+- Built-in **i** guide button (opens in its own window; while it is open, the main window ignores clicks and drag-and-drop), custom flat dark UI, no dependencies beyond the bundled runtime
 
 ### Install
 
-Download `ZimConvert-2.0.0.exe` from [Releases](https://github.com/Zimberkik/ZimConvert/releases/latest) and run it.
+Download `ZimConvert-2.0.2.exe` from [Releases](https://github.com/Zimberkik/ZimConvert/releases/latest) and run it.
 Installs to `C:\Program Files\ZimConvert` with Desktop and Start Menu shortcuts and a normal uninstaller.
 
 ### Build
@@ -46,7 +46,7 @@ no Java, no ffmpeg, just the installer.
 2. Run:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File build.ps1 -Version 2.0.0
+powershell -ExecutionPolicy Bypass -File build.ps1 -Version 2.0.2
 ```
 
 The script compiles `ZimConvert.java`, packs `ZimConvert.jar` and builds `dist\ZimConvert-<version>.exe`.
@@ -80,11 +80,11 @@ ZimConvert — компактный тёмный конвертер медиа �
 - Кнопка **Cancel**: активна только во время рендера — убивает ffmpeg и удаляет недоделанный файл
 - Результат рядом с исходником: `имя_conv.ext`, существующие файлы не перезаписываются
 - При ошибке: лог ffmpeg в окне, логи складываются в `%LOCALAPPDATA%\ZimConvert\logs`
-- Встроенный гайд по кнопке **i**, плоский тёмный интерфейс, никаких зависимостей кроме вшитой Java
+- Встроенный гайд по кнопке **i** (открывается отдельным окном; пока он открыт, главное окно не реагирует на клики и перетаскивание файлов), плоский тёмный интерфейс, никаких зависимостей кроме вшитой Java
 
 ### Установка
 
-Скачай `ZimConvert-2.0.0.exe` из [Releases](https://github.com/Zimberkik/ZimConvert/releases/latest) и запусти.
+Скачай `ZimConvert-2.0.2.exe` из [Releases](https://github.com/Zimberkik/ZimConvert/releases/latest) и запусти.
 Ставится в `C:\Program Files\ZimConvert`, создаёт ярлыки на рабочем столе и в меню Пуск, есть штатное удаление.
 
 ### Сборка
@@ -99,7 +99,7 @@ ZimConvert — компактный тёмный конвертер медиа �
 2. Запусти:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File build.ps1 -Version 2.0.0
+powershell -ExecutionPolicy Bypass -File build.ps1 -Version 2.0.2
 ```
 
 Скрипт компилирует `ZimConvert.java`, собирает `ZimConvert.jar` и делает `dist\ZimConvert-<версия>.exe`.
