@@ -9,6 +9,10 @@ ZimConvert © 2026 ZimSoft · MIT License · @Zimberkik
 
 ---
 
+## 📸 Screenshot
+
+![ZimConvert](screenshots/zimconvert.png)
+
 ## 🇬🇧 English
 
 ### What it is
